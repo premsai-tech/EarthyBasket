@@ -1,0 +1,335 @@
+const mongoose = require('mongoose');
+const dotenv = require('dotenv');
+const Product = require('./models/Product');
+
+dotenv.config();
+
+const products = [
+    // Fruits (15 items)
+    {
+        name: 'Organic Apples',
+        image: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&q=80&w=800',
+        description: 'Crisp and sweet organic apples.',
+        category: 'Fruits',
+        price: 240,
+        stock: 50,
+        rating: 4.8,
+        numReviews: 30,
+    },
+    {
+        name: 'Ripe Bananas',
+        image: '/product_banana.png',
+        description: 'Energy-packed organic bananas.',
+        category: 'Fruits',
+        price: 60,
+        stock: 100,
+        rating: 4.7,
+        numReviews: 45,
+    },
+    {
+        name: 'Juicy Mangoes',
+        image: 'https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&q=80&w=800',
+        description: 'Sweet tropical mangoes.',
+        category: 'Fruits',
+        price: 120,
+        stock: 30,
+        rating: 4.9,
+        numReviews: 25,
+    },
+    {
+        name: 'Fresh Oranges',
+        image: 'https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?auto=format&fit=crop&q=80&w=800',
+        description: 'Vitamin C rich fresh oranges.',
+        category: 'Fruits',
+        price: 180,
+        stock: 60,
+        rating: 4.6,
+        numReviews: 20,
+    },
+    {
+        name: 'Sweet Pineapple',
+        image: 'https://images.unsplash.com/photo-1550258987-190a2d41a8ba?auto=format&fit=crop&q=80&w=800',
+        description: 'Tropical sweet pineapple.',
+        category: 'Fruits',
+        price: 150,
+        stock: 25,
+        rating: 4.7,
+        numReviews: 18,
+    },
+    {
+        name: 'Red Grapes',
+        image: '/product_grapes.png',
+        description: 'Seedless red grapes.',
+        category: 'Fruits',
+        price: 280,
+        stock: 40,
+        rating: 4.5,
+        numReviews: 12,
+    },
+    {
+        name: 'Watermelon',
+        image: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&q=80&w=800',
+        description: 'Refreshing sweet watermelon.',
+        category: 'Fruits',
+        price: 90,
+        stock: 15,
+        rating: 4.6,
+        numReviews: 10,
+    },
+    {
+        name: 'Papaya',
+        image: '/product_papaya.png',
+        description: 'Rich and ripe papaya.',
+        category: 'Fruits',
+        price: 80,
+        stock: 20,
+        rating: 4.4,
+        numReviews: 8,
+    },
+    {
+        name: 'Kiwi Fruit',
+        image: '/product_kiwi.png',
+        description: 'Tangy and sweet kiwis.',
+        category: 'Fruits',
+        price: 350,
+        stock: 70,
+        rating: 4.7,
+        numReviews: 22,
+    },
+    {
+        name: 'Strawberries',
+        image: 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&q=80&w=800',
+        description: 'Fresh red strawberries.',
+        category: 'Fruits',
+        price: 300,
+        stock: 45,
+        rating: 4.9,
+        numReviews: 50,
+    },
+    {
+        name: 'Blueberries',
+        image: 'https://images.unsplash.com/photo-1498557850523-fd3d118b962e?auto=format&fit=crop&q=80&w=800',
+        description: 'Antioxidant-rich blueberries.',
+        category: 'Fruits',
+        price: 450,
+        stock: 35,
+        rating: 4.8,
+        numReviews: 28,
+    },
+    {
+        name: 'Peaches',
+        image: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&q=80&w=800',
+        description: 'Juicy summer peaches.',
+        category: 'Fruits',
+        price: 220,
+        stock: 40,
+        rating: 4.5,
+        numReviews: 15,
+    },
+    {
+        name: 'Pears',
+        image: 'https://images.unsplash.com/photo-1615484477778-ca3b77940c25?auto=format&fit=crop&q=80&w=800',
+        description: 'Sweet and crunchy pears.',
+        category: 'Fruits',
+        price: 180,
+        stock: 50,
+        rating: 4.4,
+        numReviews: 12,
+    },
+    {
+        name: 'Cherries',
+        image: '/product_cherries.png',
+        description: 'Sweet dark cherries.',
+        category: 'Fruits',
+        price: 400,
+        stock: 25,
+        rating: 4.9,
+        numReviews: 35,
+    },
+    {
+        name: 'Pomegranate',
+        image: '/product_pomegranate.png',
+        description: 'Seed-filled superfood pomegranate.',
+        category: 'Fruits',
+        price: 200,
+        stock: 30,
+        rating: 4.6,
+        numReviews: 18,
+    },
+
+    // Vegetables (15 items)
+    {
+        name: 'Fresh Tomatoes',
+        image: '/product_tomato.png',
+        description: 'Ripe red organic tomatoes.',
+        category: 'Vegetables',
+        price: 40,
+        stock: 60,
+        rating: 4.5,
+        numReviews: 40,
+    },
+    {
+        name: 'Organic Potatoes',
+        image: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&q=80&w=800',
+        description: 'Versatile organic potatoes.',
+        category: 'Vegetables',
+        price: 35,
+        stock: 100,
+        rating: 4.3,
+        numReviews: 55,
+    },
+    {
+        name: 'Red Onions',
+        image: 'https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?auto=format&fit=crop&q=80&w=800',
+        description: 'Flavorful red onions.',
+        category: 'Vegetables',
+        price: 50,
+        stock: 80,
+        rating: 4.4,
+        numReviews: 30,
+    },
+    {
+        name: 'Crunchy Carrots',
+        image: 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&q=80&w=800',
+        description: 'Sweet and crunchy carrots.',
+        category: 'Vegetables',
+        price: 60,
+        stock: 70,
+        rating: 4.6,
+        numReviews: 25,
+    },
+    {
+        name: 'Green Cabbage',
+        image: '/product_cabbage.png',
+        description: 'Fresh crisp cabbage.',
+        category: 'Vegetables',
+        price: 45,
+        stock: 40,
+        rating: 4.2,
+        numReviews: 18,
+    },
+    {
+        name: 'Cauliflower',
+        image: 'https://images.unsplash.com/photo-1568584711075-3d021a7c3ca3?auto=format&fit=crop&q=80&w=800',
+        description: 'Fresh white cauliflower.',
+        category: 'Vegetables',
+        price: 55,
+        stock: 35,
+        rating: 4.5,
+        numReviews: 22,
+    },
+    {
+        name: 'Spinach Bunch',
+        image: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&q=80&w=800',
+        description: 'Nutrient-rich spinach leaves.',
+        category: 'Vegetables',
+        price: 30,
+        stock: 50,
+        rating: 4.7,
+        numReviews: 28,
+    },
+    {
+        name: 'Cucumber',
+        image: 'https://images.unsplash.com/photo-1449300079323-02e209d9d3a6?auto=format&fit=crop&q=80&w=800',
+        description: 'Cool and crisp cucumber.',
+        category: 'Vegetables',
+        price: 40,
+        stock: 60,
+        rating: 4.4,
+        numReviews: 20,
+    },
+    {
+        name: 'Broccoli',
+        image: '/product_broccoli.png',
+        description: 'Fresh green broccoli florets.',
+        category: 'Vegetables',
+        price: 120,
+        stock: 45,
+        rating: 4.6,
+        numReviews: 32,
+    },
+    {
+        name: 'Bell Peppers',
+        image: '/product_bellpeppers.png',
+        description: 'Colorful sweet bell peppers.',
+        category: 'Vegetables',
+        price: 80,
+        stock: 50,
+        rating: 4.5,
+        numReviews: 25,
+    },
+    {
+        name: 'Eggplant',
+        image: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&q=80&w=800',
+        description: 'Glossy purple eggplant.',
+        category: 'Vegetables',
+        price: 60,
+        stock: 30,
+        rating: 4.3,
+        numReviews: 15,
+    },
+    {
+        name: 'Zucchini',
+        image: 'https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?auto=format&fit=crop&q=80&w=800',
+        description: 'Fresh garden zucchini.',
+        category: 'Vegetables',
+        price: 50,
+        stock: 40,
+        rating: 4.4,
+        numReviews: 18,
+    },
+    {
+        name: 'Sweet Potato',
+        image: '/product_sweetpotato.png',
+        description: 'Rich and earthy sweet potatoes.',
+        category: 'Vegetables',
+        price: 45,
+        stock: 55,
+        rating: 4.7,
+        numReviews: 24,
+    },
+    {
+        name: 'Radish',
+        image: '/product_radish.png',
+        description: 'Crisp and peppery radish.',
+        category: 'Vegetables',
+        price: 30,
+        stock: 35,
+        rating: 4.2,
+        numReviews: 12,
+    },
+    {
+        name: 'Green Beans',
+        image: '/product_greenbeans.png',
+        description: 'Fresh tender green beans.',
+        category: 'Vegetables',
+        price: 60,
+        stock: 40,
+        rating: 4.5,
+        numReviews: 16,
+    }
+];
+
+const connectDB = async () => {
+    try {
+        await mongoose.connect(process.env.MONGODB_URI);
+        console.log('MongoDB Connected');
+    } catch (err) {
+        console.error(err);
+        process.exit(1);
+    }
+};
+
+const importData = async () => {
+    try {
+        await Product.deleteMany();
+        await Product.insertMany(products);
+        console.log('Data Imported!');
+        process.exit();
+    } catch (error) {
+        console.error(error);
+        process.exit(1);
+    }
+};
+
+connectDB().then(importData);
